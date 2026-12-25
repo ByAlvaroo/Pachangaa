@@ -19,7 +19,7 @@
 :root[data-theme=dark]{--bg:#101a16;--ink:#eef4f0;--sub:#a3b4ac;--line:#2a3a33;--soft:#1a2822;--court:#124d3a;--court2:#0e3e2f;--brick:#ef7a5f;--act:#ffd23f;--acton:#1c1600;--win:#4fbf92;--draw:#8d9c95;--lose:#ef7a5f}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Sofia Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Sofia Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3,.num{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;line-height:1;margin:0;font-weight:800}
 p{margin:0}
 .w{width:min(760px,100%);margin-inline:auto;padding-inline:16px}
@@ -59,12 +59,33 @@ h1{font-size:34px}
 .vacio{padding:22px 0 14px;text-align:center}
 .vacio h2{font-size:32px;margin-bottom:6px}
 
-nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
-nav .w{display:flex;gap:4px}
-nav button{flex:1;min-height:52px;font-weight:700;color:var(--sub);border-bottom:4px solid transparent;padding-top:4px}
-nav button[aria-current=true]{color:var(--ink);border-color:var(--act)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .w{display:flex;padding-inline:4px}
+nav button{flex:1;min-height:64px;font-weight:600;font-size:14px;color:var(--sub);display:grid;justify-items:center;align-content:center;gap:3px}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav button[aria-current=true]{color:var(--act);font-weight:800}
+@media(min-width:700px){nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}nav button{display:flex;justify-content:center;align-items:center;gap:8px;min-height:56px;font-size:16px}body{padding-bottom:32px}}
+.b.y{background:var(--yel);color:#231c00;width:100%;min-height:54px;font-size:18px;font-weight:800;margin-top:14px;display:block}
+.b.r{background:var(--brick);color:var(--bg)}
+.tit{font-size:32px;margin-bottom:4px}
+.op{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;min-height:76px}
+.op b{display:block;font-size:19px;line-height:1.2;margin-bottom:2px}
+.op span{color:var(--sub);font-size:15px;display:block}
+.op.r2 b{color:var(--brick)}.op:disabled{opacity:.45}
+.pasos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:14px;color:var(--sub);text-align:center;font-weight:600}
+.pasos3 span{border-top:5px solid var(--line);padding-top:4px}
+.pasos3 .ya{border-color:var(--act)}.pasos3 .aqui{border-color:var(--act);color:var(--ink);font-weight:800}
+.cuen{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.cuen .num{font-size:40px}
+.prog{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;background:var(--act)}
+.enl{min-height:44px;text-decoration:underline;font-weight:600;color:var(--sub);text-align:left}
+.enl.r2{color:var(--brick)}
+.hueco{border:2px dashed var(--line)!important;background:none!important;color:var(--sub)}
+.tt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tt button{min-height:60px;border-radius:10px;border:2.5px solid var(--line);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.1;padding:4px 8px;overflow-wrap:anywhere}
+.tt button[aria-pressed=true]{border-color:var(--act);background:var(--soft)}
+.cor{display:none}@media(max-width:379px){.lar{display:none}.cor{display:inline}}
 
-.aviso{background:var(--yel);color:#231c00;font-size:15px}
+.aviso{background:var(--soft);color:var(--ink);font-size:15px}
 .aviso .w{padding-block:10px;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .aviso button{font-weight:700;text-decoration:underline;min-height:44px;flex:none}
 main{padding-top:16px}
@@ -102,19 +123,20 @@ td.pos{width:44px}
 .jor .m{margin-top:8px;font-size:15px;display:flex;align-items:center;gap:6px}
 .est2{width:18px;height:18px;flex:none}
 
-.jug{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);min-height:54px}
-.jug b{flex:1;overflow-wrap:anywhere}
-.jug button{min-height:44px;padding:0 8px;font-weight:600;color:var(--sub)}
+.jug{display:flex;align-items:center;gap:4px;border-top:1px solid var(--line);min-height:62px}
+.jug>span{flex:1;line-height:1.25;overflow-wrap:anywhere}.jug b{display:block;font-size:17px}.jug small{color:var(--sub);font-size:14px}
+.jug button{min-height:48px;padding:0 10px;font-weight:700;flex:none}
+.jug .ic{width:48px;padding:0;display:grid;place-items:center;color:var(--sub)}.jug .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.jug .qt{color:var(--brick)}
 .jug.off b{color:var(--sub);font-weight:500}
 
-#mas{position:fixed;right:max(16px,calc(50vw - 364px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;min-height:58px;padding:0 22px;border-radius:12px;background:var(--yel);color:#231c00;font-weight:800;font-size:17px;box-shadow:0 4px 14px #0005}
 footer{text-align:center;color:var(--sub);font-size:14px;padding:34px 16px 8px}
-footer button{text-decoration:underline;min-height:44px;color:var(--sub)}
 
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:min(92dvh,900px);border-radius:14px;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#04100be0}
 .dh{position:sticky;top:0;background:var(--bg);z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 8px 8px 16px}
-.dh h2{font-size:28px;overflow-wrap:anywhere}
+.dh h2{font-size:28px;overflow-wrap:anywhere;flex:1}
+.atr{min-height:48px;padding:0 12px 0 0;font-weight:700;color:var(--act);flex:none}
 .x{width:48px;height:48px;flex:none;font-size:30px;line-height:1;color:var(--sub)}
 .db{padding:4px 16px 20px;display:grid;gap:14px}
 .df{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:3}
@@ -136,12 +158,7 @@ dialog::backdrop{background:#04100be0}
 .cho button{min-height:50px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600;text-align:left;line-height:1.15;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .cho button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--acton)}
 .cho button[aria-pressed=true]::after{content:'✓';font-weight:800}
-.lis{display:grid;grid-template-columns:minmax(0,1fr) 60px 60px;gap:0 8px;align-items:center}
-.lis>b{overflow-wrap:anywhere;line-height:1.15}
-.lis button{height:50px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;margin:3px 0}
-.lis button .cam{opacity:.35}
-.lis button[aria-pressed=true]{border-color:var(--ink);background:var(--soft);border-width:2.5px}
-.lis button[aria-pressed=true] .cam{opacity:1}
+.cho.eqs button[aria-pressed=true]{background:var(--soft);border-color:var(--ink);color:var(--ink)}.cho.eqs button[aria-pressed=true]::after{content:none}
 .cta{font-weight:700;font-size:17px;display:flex;gap:14px;flex-wrap:wrap}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .dos h3{font-size:22px;display:flex;gap:8px;align-items:center;margin-bottom:6px;overflow-wrap:anywhere}
@@ -159,9 +176,6 @@ dialog::backdrop{background:#04100be0}
 .go .num{font-size:30px;width:30px;text-align:center}
 .go button.q{background:var(--soft);color:var(--ink)}
 .go button:disabled{opacity:.35}
-.go .mv{width:48px;height:48px;display:grid;place-items:center;flex:none}
-.go .mv svg{width:26px;height:26px;fill:none;stroke:var(--sub);stroke-width:1.8}
-.go .mv[aria-pressed=true] svg{fill:var(--yel);stroke:#8a6a00}
 .go h3{font-size:22px}
 
 .cif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;text-align:center}
@@ -181,13 +195,12 @@ a{color:inherit;font-weight:700}
 <body>
 <header>
 <svg viewBox="0 0 760 230" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"><g stroke="#fff" stroke-opacity=".2" stroke-width="5"><path d="M380-20V250"/><circle cx="380" cy="130" r="92"/><path d="M-40 6H800M-40 224H800"/></g><g stroke="#ffd23f" stroke-opacity=".34" stroke-width="5"><path d="M40-20A150 150 0 0 1 40 280M720-20A150 150 0 0 0 720 280"/></g></svg>
-<div class="w"><div class="top"><h1 id="tit">La Pachanga</h1><button class="est" id="est" data-a="estado"></button></div><div id="marc"></div></div>
+<div class="w"><div class="top"><h1 id="tit">La Pachanga</h1><button class="est" id="est" data-a="estado"></button></div><div id="marc"></div><div id="accion"></div></div>
 </header>
 <div class="aviso" id="aviso" hidden><div class="w"><span id="avisoT"></span><button data-a="aviso" id="avisoB"></button></div></div>
-<nav><div class="w" id="nav"></div></nav>
+<nav aria-label="Secciones"><div class="w" id="nav"></div></nav>
 <main class="w" id="vista"></main>
-<footer><div id="adm"></div><p>HECHO POR @BYALVARO__</p></footer>
-<button id="mas" data-a="nuevo" hidden>Nuevo partido</button>
+<footer><p>HECHO POR @BYALVARO__</p></footer>
 <dialog id="ed" class="full" aria-label="Partido"></dialog>
 <dialog id="dl" aria-label="Detalle"></dialog>
 <dialog id="cf" aria-label="Confirmar"></dialog>
@@ -236,7 +249,7 @@ let D = limpia((() => { try { return JSON.parse(mem.get(K+':datos')) } catch { r
 let ejemplo = false;
 
 /* ---------- Leer y guardar en GitHub ---------- */
-let estado = '', fallo = '', cargado = !repo;
+let estado = '', fallo = '', cargado = !repo || !!mem.get(K+':datos');
 const aB64 = s => { let b=''; for (const c of new TextEncoder().encode(s)) b += String.fromCharCode(c); return btoa(b); };
 const deB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')), c => c.charCodeAt(0)));
 const cab = () => ({Accept:'application/vnd.github+json', ...(llave ? {Authorization:'Bearer '+llave} : {})});
@@ -280,7 +293,7 @@ const pendiente = () => mem.get(K+':pend')==='1';
 async function sube(forzar, avisa){
   if (!repo || !llave) return;
   if (enMarcha) { otra = true; return; }
-  enMarcha = true; pinta1('Guardando…');
+  enMarcha = true; if (forzar || pendiente()) pinta1('Guardando…');
   try {
     for (let i=0;;i++) {
       const {sha,d} = await leeApi();
@@ -296,13 +309,14 @@ async function sube(forzar, avisa){
   } catch(e) {
     fallo = e.st===401 ? 'llave' : e.st===403 || e.st===404 ? 'permiso' : 'red';
     pinta1({llave:'Hay que volver a entrar', permiso:'La llave no deja guardar', red:'Sin conexión: se guardará luego'}[fallo], true);
+    if (!cargado) { cargado = true; pinta(); }
     if (forzar || avisa) { enMarcha=false; otra=false; throw e; }
   }
   enMarcha = false;
   if (otra) { otra = false; if (!fallo) return sube(); }
 }
 /* Lo que llega se une con lo que haya cambiado mientras tanto en este móvil */
-function recibe(d){ const n = llave || !repo ? une(d, D) : limpia(d), cambia = texto(n) !== texto(D); D = n; cargado = true; mem.set(K+':datos', JSON.stringify(D)); if (cambia) pinta(); return cambia; }
+function recibe(d){ const n = llave || !repo ? une(d, D) : limpia(d), cambia = !cargado || texto(n) !== texto(D); D = n; cargado = true; mem.set(K+':datos', JSON.stringify(D)); if (cambia) pinta(); return cambia; }
 async function refresca(){
   if (!repo) return;
   if (llave) return sube();
@@ -317,7 +331,9 @@ function pinta1(t, mal){ estado = t; const e = $('#est'); e.textContent = t; e.c
 /* ---------- Cuentas ---------- */
 const jugadores = () => Object.entries(D.jugadores).filter(([,j])=>!j.x).map(([id,j])=>({id,...j})).sort((a,b)=>a.n.localeCompare(b.n,'es'));
 const nom = id => D.jugadores[id]?.n || 'Jugador borrado';
-const partidos = () => Object.entries(D.partidos).filter(([,p])=>!p.x).map(([id,p])=>({id,...p})).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:a.id<b.id?-1:1).map((p,i)=>({...p,num:i+1}));
+const vivo = id => !D.jugadores[id]?.x;
+const sinBorrados = p => ({...p, a:p.a.filter(vivo), b:p.b.filter(vivo), g:Object.fromEntries(Object.entries(p.g||{}).filter(([i])=>vivo(i))), mvp:p.mvp && vivo(p.mvp) ? p.mvp : null});
+const partidos = () => Object.entries(D.partidos).filter(([,p])=>!p.x).map(([id,p])=>({id,...sinBorrados(p)})).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:a.id<b.id?-1:1).map((p,i)=>({...p,num:i+1}));
 function cuentas(ps = partidos()){
   const C = D.config, S = {};
   const de = id => S[id] ||= {id, n:nom(id), baja:!!D.jugadores[id]?.baja, pj:0,g:0,e:0,p:0,pts:0,gf:0,gc:0,gol:0,mvp:0,forma:[]};
@@ -343,55 +359,72 @@ const hoy = () => { const d = new Date(); return [d.getFullYear(), String(d.getM
 const goles = (p,eq) => p[eq].filter(i=>p.g?.[i]).sort((x,y)=>p.g[y]-p.g[x]).map(i=>nom(i)+(p.g[i]>1?' '+p.g[i]:'')).join(', ');
 
 /* ---------- Pantallas ---------- */
-let pest = 'tabla', rk = 'pts', aplazado = false;
+let pest = 'tabla', rk = 'pts', aplazado = false, sucio = false;
+const ICO = {tabla:'<path d="M4 20v-7h5M9 20V6h6v14M15 10h5v10M2.500 20h19"/>', jornadas:'<path d="M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4"/>', jugadores:'<path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-7 2-8 0Z"/>', ajustes:'<path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/>', llave:'<path d="M5.500 11h13v9h-13zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>', lapiz:'<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19 4 20Z"/>'};
+const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const activos = () => jugadores().filter(j=>!j.baja);
+/* El botón grande siempre dice lo siguiente que hay que hacer */
+function accion(ps){
+  if (!puedo() || !cargado) return '';
+  const n = activos().length, N = D.config.por*2, prox = ps.filter(p=>!p.j)[0], b = (t,a,id='') => `<button class="b y" id="mas" data-a="${a}" data-id="${h(id)}">${t}</button>`;
+  if (mem.get(K+':borr2')) return b('Seguir con el partido','nuevo');
+  if (prox) return b('Poner el resultado','edita',prox.id);
+  if (n < N) return b(n ? `Añadir jugadores (faltan ${N-n})` : 'Añadir jugadores','pest','jugadores');
+  return b('Nuevo partido','nuevo');
+}
 function pinta(){
   const C = D.config, ps = partidos(), jug = ps.filter(p=>p.j), prox = ps.filter(p=>!p.j)[0], ult = jug.at(-1), m = prox || ult;
   document.title = C.nombre; $('#tit').textContent = C.nombre;
-  $('#marc').innerHTML = !cargado ? '<div class="vacio"><p>Cargando…</p></div>' : m ? `<button class="marc" data-a="ver" data-id="${h(m.id)}"><span class="cab">${m.j?'Jornada '+m.num:'Próximo partido, jornada '+m.num} · ${h(fecha(m.f))}</span><span class="res"><span class="eq">${h(C.a)}${mini('a')}</span>${m.j?`<span class="num">${+m.ga}<i>–</i>${+m.gb}</span>`:'<span class="num vs">vs</span>'}<span class="eq">${mini('b')}${h(C.b)}</span></span><span class="mas">${m.j && m.mvp ? 'Mejor jugador: <b>'+h(nom(m.mvp))+'</b>' : m.j ? 'Ver el partido' : 'Ver los equipos'}</span></button>`
-    : `<div class="vacio"><h2>Aún no hay partidos</h2><p>${puedo() ? (jugadores().length ? 'Pulsa «Nuevo partido» para hacer los equipos.' : 'Empieza apuntando a los jugadores.') : 'Cuando se juegue el primero, saldrá aquí.'}</p></div>`;
-  const tabs = [['tabla','Clasificación'],['jornadas','Jornadas'],...(puedo()?[['jugadores','Jugadores']]:[])];
+  const tabs = [['tabla','Clasificación'],['jornadas','Jornadas'],...(puedo()?[['jugadores','Jugadores'],['ajustes','Ajustes']]:[])];
   if (!tabs.some(t=>t[0]===pest)) pest = 'tabla';
-  $('#nav').innerHTML = tabs.map(([i,t])=>`<button data-a="pest" data-id="${i}" aria-current="${pest===i}">${t}</button>`).join('');
-  $('#mas').hidden = !puedo(); $('#mas').textContent = mem.get(K+':borr') ? 'Seguir con el partido' : 'Nuevo partido';
-  $('#adm').innerHTML = !repo ? '' : llave ? '<button data-a="quitarLlave">Dejar de apuntar en este móvil</button>' : '<button data-a="llave">Soy quien apunta los resultados</button>';
+  $('#marc').innerHTML = pest!=='tabla' ? '' : !cargado ? '<div class="vacio"><p>Cargando…</p></div>' : m ? `<button class="marc" data-a="ver" data-id="${h(m.id)}"><span class="cab">${m.j?'Jornada '+m.num:'Próximo partido, jornada '+m.num} · ${h(fecha(m.f))}</span><span class="res"><span class="eq">${h(C.a)}${mini('a')}</span>${m.j?`<span class="num">${+m.ga}<i>–</i>${+m.gb}</span>`:'<span class="num vs">vs</span>'}<span class="eq">${mini('b')}${h(C.b)}</span></span><span class="mas">${m.j && m.mvp ? 'Mejor jugador: <b>'+h(nom(m.mvp))+'</b>' : m.j ? 'Ver el partido' : 'Ver los equipos'}</span></button>`
+    : `<div class="vacio"><h2>Aún no hay partidos</h2><p>${puedo() ? (activos().length>=C.por*2 ? 'Ya tienes jugadores: haz el primer partido.' : 'Primero apunta a los que suelen jugar.') : 'Cuando se juegue el primero, saldrá aquí.'}</p></div>`;
+  $('#accion').innerHTML = pest==='tabla' ? accion(ps) : '';
+  $('#nav').innerHTML = tabs.map(([i,t])=>`<button data-a="pest" data-id="${i}" aria-current="${pest===i}">${ico(i)}${t}</button>`).join('') + (puedo() ? '' : `<button data-a="llave" id="entra">${ico('llave')}Entrar</button>`);
   $('#aviso').hidden = !!repo; $('#avisoT').textContent = ejemplo ? 'Son datos de ejemplo para que la pruebes.' : 'Modo prueba: se guarda solo en este navegador.'; $('#avisoB').textContent = ejemplo ? 'Vaciar' : 'Ver ejemplo';
   const a = document.activeElement; if (a && a.tagName==='INPUT' && $('#vista').contains(a) && a.value) { aplazado = true; return; }
-  aplazado = false;
-  $('#vista').innerHTML = cargado ? {tabla:vTabla, jornadas:vJornadas, jugadores:vJugadores}[pest](jug,ps) : '';
+  aplazado = false; if (sucio && pest==='ajustes' && $('[data-f=ajustes]')) return;
+  $('#vista').innerHTML = cargado ? {tabla:vTabla, jornadas:vJornadas, jugadores:vJugadores, ajustes:vAjustes}[pest](jug,ps) : '';
 }
+const thd = (l,c) => `<th><span class="lar">${l}</span><span class="cor">${c}</span></th>`;
 function vTabla(jug){
   const C = D.config, T = cuentas();
   if (!T.length) return '';
-  let s = `<div class="seg" role="group" aria-label="Ordenar por">${[['pts','Puntos'],['gol','Goleadores'],['mvp','Mejor jugador']].map(([i,t])=>`<button data-a="rk" data-id="${i}" aria-pressed="${rk===i}">${t}</button>`).join('')}</div>`;
+  let s = `<div class="seg" role="group" aria-label="Ordenar por">${[['pts','Puntos'],['gol','Goleadores'],['mvp','Mejor jugador']].map(([i,t])=>`<button data-a="rk" data-id="${i}" aria-pressed="${rk===i}">${t}</button>`).join('')}</div><p class="sub"><b>${plur(jug.length,'jornada jugada','jornadas jugadas')}</b>${T.length?'. Toca un nombre para ver sus datos.':''}</p>`;
+  const uno = 'var(--yel)', cam = (n,si) => camis(n, si?uno:'var(--soft)', si?'#231c00':'var(--ink)', si?'#c79a00':'var(--line)');
   if (rk==='pts') {
-    s += `<table><thead><tr><th><span class="sub">${jug.length?'J'+jug.length:''}</span></th><th class="n">Jugador</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th class="anc">DG</th><th class="anc">Goles</th><th>Pts</th></tr></thead><tbody>` + T.map((t,i)=>{ const dg=t.gf-t.gc; return `<tr><td class="pos">${camis(t.pj?i+1:'–', i===0&&t.pj?'#ffd23f':'var(--soft)', i===0&&t.pj?'#231c00':'var(--ink)', i===0&&t.pj?'#c79a00':'var(--line)')}</td><td class="n"><button data-a="ficha" data-id="${h(t.id)}">${h(t.n)}</button></td><td>${t.pj}</td><td>${t.g}</td><td>${t.e}</td><td>${t.p}</td><td class="anc">${dg>0?'+'+dg:dg}</td><td class="anc">${t.gol}</td><td class="pts">${t.pts}</td></tr>`}).join('') + `</tbody></table>
-    <p class="leg">${plur(jug.length,'jornada jugada','jornadas jugadas')}. Ganar ${+C.pg}, empatar ${+C.pe}, perder ${+C.pp}. A igualdad de puntos: más ganados, más empatados y menos perdidos; si siguen igual, diferencia de goles.</p>
-    <p class="leg">PJ: partidos jugados. G, E, P: ganados, empatados y perdidos.</p>`;
+    s += `<table><thead><tr><th></th><th class="n">Jugador</th>${thd('Jug.','PJ')}${thd('Gan.','G')}${thd('Emp.','E')}${thd('Per.','P')}<th class="anc">Dif.</th><th class="anc">Goles</th><th>Puntos</th></tr></thead><tbody>` + T.map((t,i)=>{ const dg=t.gf-t.gc; return `<tr><td class="pos">${cam(t.pj?i+1:'–', i===0&&t.pj)}</td><td class="n"><button data-a="ficha" data-id="${h(t.id)}">${h(t.n)}</button></td><td>${t.pj}</td><td>${t.g}</td><td>${t.e}</td><td>${t.p}</td><td class="anc">${dg>0?'+'+dg:dg}</td><td class="anc">${t.gol}</td><td class="pts">${t.pts}</td></tr>`}).join('') + `</tbody></table>
+    <p class="leg">Ganar ${+C.pg}, empatar ${+C.pe}, perder ${+C.pp}. A igualdad de puntos: más ganados, más empatados y menos perdidos; si siguen igual, diferencia de goles.<span class="cor"> PJ, G, E, P: jugados, ganados, empatados y perdidos.</span></p>`;
   } else {
     const L = T.filter(t=>t[rk]>0).sort((a,b)=>b[rk]-a[rk]||a.pj-b.pj||a.n.localeCompare(b.n,'es')), max = L[0]?.[rk];
-    s += L.length ? L.map(t=>{ const pos = L.findIndex(x=>x[rk]===t[rk])+1; return `<button class="rk" data-a="ficha" data-id="${h(t.id)}">${camis(pos, pos===1?'#ffd23f':'var(--soft)', pos===1?'#231c00':'var(--ink)', pos===1?'#c79a00':'var(--line)')}<span><b>${h(t.n)}</b><span class="sub">${rk==='gol' ? (t.gol/t.pj).toLocaleString('es-ES',{maximumFractionDigits:1})+' por partido' : 'en '+plur(t.pj,'partido','partidos')}</span><span class="bar" style="display:block;width:${100*t[rk]/max}%"></span></span><span class="num">${t[rk]}</span></button>`}).join('')
+    s += L.length ? '<div style="margin-top:10px">' + L.map(t=>{ const pos = L.findIndex(x=>x[rk]===t[rk])+1; return `<button class="rk" data-a="ficha" data-id="${h(t.id)}">${cam(pos,pos===1)}<span><b>${h(t.n)}</b><span class="sub">${rk==='gol' ? (t.gol/t.pj).toLocaleString('es-ES',{maximumFractionDigits:1})+' por partido' : 'en '+plur(t.pj,'partido','partidos')}</span><span class="bar" style="display:block;width:${100*t[rk]/max}%"></span></span><span class="num">${t[rk]}</span></button>`}).join('') + '</div>'
       : `<p class="sub" style="padding:20px 0">${rk==='gol'?'Todavía no hay goles apuntados.':'Todavía no se ha elegido a ningún mejor jugador.'}</p>`;
   }
   return s + (jug.length ? '<div class="pie"><button class="b s" data-a="compTabla">Compartir clasificación</button></div>' : '');
 }
 function vJornadas(jug,ps){
-  const C = D.config; if (!ps.length) return '<p class="sub" style="padding:20px 0">Aquí saldrá cada partido con su resultado, los goles y los equipos.</p>';
-  return [...ps].reverse().map(p=>`<button class="jor" data-a="ver" data-id="${h(p.id)}"><span class="cab"><b>${p.j?'Jornada '+p.num:'Próximo partido, jornada '+p.num}</b><span>${h(fecha(p.f))}</span></span>${['a','b'].map(e=>{ const f=p['g'+e], c=p['g'+(e==='a'?'b':'a')]; return `<span class="l">${mini(e)}<span class="${p.j&&f>c?'g':''}">${h(C[e])}<small>${h(p.j ? goles(p,e) : p[e].map(nom).join(', '))}</small></span><span class="num">${p.j?+f:''}</span></span>`}).join('')}${p.j&&p.mvp?`<span class="m">${estrella}${h(nom(p.mvp))}</span>`:''}</button>`).join('');
+  const C = D.config, top = '<h2 class="tit">Jornadas</h2>' + (puedo() && activos().length>1 ? `<button class="b" data-a="nuevo" style="margin:8px 0 14px;width:100%">${mem.get(K+':borr2')?'Seguir con el partido':'Nuevo partido'}</button>` : '');
+  if (!ps.length) return top + '<p class="sub" style="padding:12px 0">Aquí saldrá cada partido con su resultado, los goles y los equipos.</p>';
+  return top + [...ps].reverse().map(p=>`<button class="jor" data-a="ver" data-id="${h(p.id)}"><span class="cab"><b>${p.j?'Jornada '+p.num:'Próximo partido, jornada '+p.num}</b><span>${h(fecha(p.f))}</span></span>${['a','b'].map(e=>{ const f=p['g'+e], c=p['g'+(e==='a'?'b':'a')]; return `<span class="l">${mini(e)}<span class="${p.j&&f>c?'g':''}">${h(C[e])}<small>${h(p.j ? goles(p,e) : p[e].map(nom).join(', '))}</small></span><span class="num">${p.j?+f:''}</span></span>`}).join('')}${p.j&&p.mvp?`<span class="m">${estrella}${h(nom(p.mvp))}</span>`:''}</button>`).join('');
 }
 function vJugadores(){
-  const J = jugadores(), act = J.filter(j=>!j.baja), baj = J.filter(j=>j.baja);
-  const fila = j => `<div class="jug ${j.baja?'off':''}"><b>${h(j.n)}</b><button data-a="renombra" data-id="${h(j.id)}">Cambiar</button><button data-a="${j.baja?'alta':'quita'}" data-id="${h(j.id)}">${j.baja?'Vuelve':'Quitar'}</button></div>`;
-  return `<form data-f="alta" class="fila" style="flex-wrap:nowrap;margin-bottom:8px"><input class="t" id="nuevoJ" placeholder="Nombre (o varios con comas)" aria-label="Nombre del jugador" autocomplete="off" enterkeyhint="done"><button class="b">Añadir</button></form>
-  <p class="sub" style="margin-bottom:8px">${act.length?plur(act.length,'jugador','jugadores')+' en la lista':'Apunta a todos los que suelen jugar, aunque sean más de '+D.config.por*2+'.'}</p>${act.map(fila).join('')}
-  ${baj.length?`<h2 style="font-size:24px;margin:24px 0 8px">Ya no juegan</h2>${baj.map(fila).join('')}`:''}
-  <div class="pie"><button class="b s" data-a="ajustes">Ajustes: nombres y puntos</button></div>`;
+  const act = activos(), baj = jugadores().filter(j=>j.baja), S = Object.fromEntries(cuentas().map(t=>[t.id,t])), N = D.config.por*2;
+  const dat = id => { const t = S[id]; return t?.pj ? `${plur(t.pj,'partido','partidos')}, ${plur(t.pts,'punto','puntos')}` : 'Sin partidos todavía'; };
+  return `<h2 class="tit">Jugadores</h2><p class="sub" style="margin-bottom:10px">${act.length>=N ? `${act.length} en la lista. Ya puedes hacer partidos.` : `${act.length?act.length+' en la lista. ':''}Hacen falta ${N} para un partido; puedes apuntar a más.`}</p>
+  <form data-f="alta" class="fila" style="flex-wrap:nowrap;margin-bottom:12px"><input class="t" id="nuevoJ" placeholder="Escribe un nombre" aria-label="Nombre del jugador" autocomplete="off" enterkeyhint="done"><button class="b">Añadir</button></form>
+  ${act.map(j=>`<div class="jug"><span><b>${h(j.n)}</b><small>${dat(j.id)}</small></span><button class="ic" data-a="renombra" data-id="${h(j.id)}" aria-label="Cambiar el nombre de ${h(j.n)}">${ico('lapiz')}</button><button class="qt" data-a="quita" data-id="${h(j.id)}">Quitar</button></div>`).join('')}
+  ${act.length>1?'':'<p class="sub">Puedes escribir varios a la vez separados por comas.</p>'}
+  ${baj.length?`<h2 style="font-size:26px;margin:28px 0 2px">Ya no juegan</h2><p class="sub" style="margin-bottom:8px">No salen al hacer equipos, pero siguen en la clasificación.</p>${baj.map(j=>`<div class="jug off"><span><b>${h(j.n)}</b><small>${dat(j.id)}</small></span><button data-a="alta" data-id="${h(j.id)}">Vuelve</button><button class="qt" data-a="elimina" data-id="${h(j.id)}">Eliminar</button></div>`).join('')}`:''}`;
 }
+function vAjustes(){ const C = D.config, n = (k,t,min,max) => `<label class="f">${t}<input class="t" type="number" inputmode="numeric" id="c_${k}" value="${+C[k]}" min="${min}" max="${max}" required></label>`, x = (k,t) => `<label class="f">${t}<input class="t" id="c_${k}" value="${h(C[k])}" maxlength="24" required></label>`;
+  return `<h2 class="tit">Ajustes</h2><form data-f="ajustes" style="display:grid;gap:14px;margin-top:10px">${x('nombre','Nombre del grupo')}<div class="dos">${x('a','Equipo de naranja')}${x('b','Equipo de blanco')}</div><div><p style="font-weight:700;margin-bottom:6px">Puntos</p><div class="cif" style="grid-template-columns:repeat(3,minmax(0,1fr));text-align:left">${n('pg','Ganar',0,99)}${n('pe','Empatar',0,99)}${n('pp','Perder',0,99)}</div><p class="sub" style="margin-top:6px">Si los cambias, se recalculan también las jornadas ya jugadas.</p></div>${n('por','Jugadores por equipo',1,11)}<button class="b">Guardar ajustes</button></form>
+  ${repo?`<h2 style="font-size:26px;margin:32px 0 8px">Este móvil</h2><div style="display:grid;gap:10px"><button class="op" data-a="llaveNueva"><b>Cambiar la contraseña</b><span>Hace falta crear una llave nueva en GitHub.</span></button><button class="op" data-a="quitarLlave"><b>Salir</b><span>Este móvil solo podrá mirar hasta que vuelvas a entrar.</span></button></div>`:''}`; }
 
 /* ---------- Ventanas ---------- */
 const abre = (id,html) => { const d = $(id); d.innerHTML = html; if (!d.open) d.showModal(); d.scrollTop = 0; };
 const cab2 = t => `<div class="dh"><h2>${t}</h2><button class="x" data-a="cierra" aria-label="Cerrar">×</button></div>`;
 let siSi = null;
-const pregunta = (t,p,boton,f) => { siSi = f; abre('#cf', cab2(h(t)) + `<div class="db"><p>${h(p)}</p><div class="fila"><button class="b" data-a="si">${h(boton)}</button><button class="b s" data-a="cierra">Cancelar</button></div></div>`); };
+const pregunta = (t,p,boton,f,rojo) => { siSi = f; abre('#cf', cab2(h(t)) + `<div class="db"><p>${h(p)}</p><div class="fila"><button class="b ${rojo?'r':''}" data-a="si">${h(boton)}</button><button class="b s" data-a="cierra">Cancelar</button></div></div>`); };
 let tt; const dice = t => { const e = $('#toast'); e.textContent = t; try { e.hidePopover?.(); e.showPopover?.(); } catch {} clearTimeout(tt); tt = setTimeout(()=>{ try { e.hidePopover?.() } catch {} }, 2600); };
 const filas = eq => { const n = eq.length, r = [eq.slice(0,1)]; let i = 1; while (i<n) { const c = n-i===3 ? 3 : 2; r.push(eq.slice(i,i+c)); i += c; } return r; };
 const LINEAS = '<svg viewBox="0 0 300 500" preserveAspectRatio="none" fill="none" aria-hidden="true"><g stroke="#fff" stroke-opacity=".35" stroke-width="2"><path d="M4 4H296V496H4ZM4 250H296"/><ellipse cx="150" cy="250" rx="46" ry="42"/></g><g stroke="#ffd23f" stroke-opacity=".45" stroke-width="2"><path d="M70 4A80 74 0 0 0 230 4M70 496A80 74 0 0 1 230 496"/></g></svg>';
@@ -404,57 +437,72 @@ function ver(id){
   const p = partidos().find(p=>p.id===id); if (!p) return; const C = D.config;
   abre('#dl', cab2('Jornada '+p.num) + `<div class="db"><p class="sub">${h(fecha(p.f,1))}</p><div class="gran"><div class="eq">${mini('a')}${h(C.a)}</div><div class="num">${p.j?+p.ga+' – '+ +p.gb:'vs'}</div><div class="eq">${mini('b')}${h(C.b)}</div></div>
   ${p.j&&p.mvp?`<p class="fila" style="justify-content:center;gap:6px">${estrella}<span>Mejor jugador: <b>${h(nom(p.mvp))}</b></span></p>`:''}${campo(p)}
-  <div class="fila">${puedo()?`<button class="b" data-a="edita" data-id="${h(id)}">${p.j?'Corregir':'Poner resultado'}</button>`:''}<button class="b s" data-a="compPart" data-id="${h(id)}">Compartir</button>${puedo()?`<button class="b d" data-a="borra" data-id="${h(id)}">Borrar</button>`:''}</div></div>`);
+  <div class="fila">${puedo()?`<button class="b" data-a="edita" data-id="${h(id)}">${p.j?'Corregir':'Poner el resultado'}</button>`:''}<button class="b s" data-a="compPart" data-id="${h(id)}">Compartir</button>${puedo()?`<button class="b d" data-a="borra" data-id="${h(id)}">Borrar</button>`:''}</div></div>`);
 }
 function ficha(id){
   const T = cuentas(), i = T.findIndex(t=>t.id===id), t = T[i]; if (!t) return;
   const c = (n,x) => `<div><b class="num">${n}</b><span>${x}</span></div>`;
-  abre('#dl', cab2(h(t.n)) + `<div class="db">${t.pj?`<p class="sub">${i+1}.º en la clasificación, ${(t.pts/t.pj).toLocaleString('es-ES',{maximumFractionDigits:2})} puntos por partido</p><div class="cif">${c(t.pts,'puntos')}${c(t.pj,'jugados')}${c(t.gol,'goles')}${c(t.mvp,'mejor jug.')}${c(t.g,'ganados')}${c(t.e,'empatados')}${c(t.p,'perdidos')}${c(t.gf-t.gc>0?'+'+(t.gf-t.gc):t.gf-t.gc,'dif. goles')}</div><div><p class="sub" style="margin-bottom:6px">Últimos partidos, el más reciente a la derecha</p><div class="fo">${t.forma.slice(-10).map(f=>`<i class="${f.r}" title="Jornada ${f.num}">${f.r}</i>`).join('')}</div></div>`:'<p>Todavía no ha jugado ningún partido.</p>'}</div>`);
+  abre('#dl', cab2(h(t.n)) + `<div class="db">${t.pj?`<p class="sub">${i+1}.º en la clasificación, ${(t.pts/t.pj).toLocaleString('es-ES',{maximumFractionDigits:2})} puntos por partido</p><div class="cif">${c(t.pts,'puntos')}${c(t.pj,'jugados')}${c(t.gol,'goles')}${c(t.mvp,'mejor jug.')}${c(t.g,'ganados')}${c(t.e,'empatados')}${c(t.p,'perdidos')}${c(t.gf-t.gc>0?'+'+(t.gf-t.gc):t.gf-t.gc,'dif. goles')}</div><div><p class="sub" style="margin-bottom:6px">Últimos partidos, el más reciente a la derecha</p><div class="fo">${t.forma.slice(-10).map(f=>`<i class="${f.r}" title="Jornada ${f.num}">${f.r}</i>`).join('')}</div></div>`:'<p>Todavía no ha jugado ningún partido.</p>'}${puedo()?`<div class="fila"><button class="b s" data-a="renombra" data-id="${h(id)}">Cambiar nombre</button><button class="b d" data-a="${t.baja?'elimina':'quita'}" data-id="${h(id)}">${t.baja?'Eliminar':'Quitar'}</button></div>`:''}</div>`);
 }
 
-/* ---------- Nuevo partido / corregir ---------- */
-let E = null;
-const guardaBorr = () => { if (E && !E.id) mem.set(K+':borr', JSON.stringify(E)); };
+/* ---------- Nuevo partido / corregir, paso a paso ---------- */
+let E = null, sale = null;
+const otro = e => e==='a'?'b':'a';
+const guardaBorr = () => { if (E && !E.id && E.paso!=='modo') mem.set(K+':borr2', JSON.stringify(E)); };
 const sumaG = e => E[e].reduce((s,i)=>s+(E.g[i]||0),0);
+const libres = () => activos().filter(j=>!E.a.includes(j.id) && !E.b.includes(j.id));
+const nuevoE = () => ({id:null, f:hoy(), paso:'modo', modo:null, act:'a', sel:[], a:[], b:[], ga:0, gb:0, g:{}, mvp:null, j:false});
 function nuevo(){
-  if (!jugadores().length) { pest='jugadores'; pinta(); $('#nuevoJ')?.focus(); return dice('Primero apunta a los jugadores'); }
-  let b = null; try { b = JSON.parse(mem.get(K+':borr')) } catch {}
-  E = b || {id:null, f:hoy(), paso:1, modo:'azar', sel:[], a:[], b:[], ga:0, gb:0, g:{}, mvp:null, j:false};
-  for (const k of ['sel','a','b']) E[k] = E[k].filter(i=>D.jugadores[i] && !D.jugadores[i].x);
-  if (E.paso>1 && (E.a.length!==E.b.length || !E.a.length)) E.paso = 1;
-  pintaE();
+  if (activos().length<2) { pest='jugadores'; pinta(); $('#nuevoJ')?.focus(); return dice('Primero apunta a los jugadores'); }
+  let b = null; try { b = JSON.parse(mem.get(K+':borr2')) } catch {}
+  E = b || nuevoE();
+  for (const k of ['sel','a','b']) E[k] = E[k].filter(i=>D.jugadores[i] && vivo(i));
+  ajustaG(); pintaE();
 }
-function edita(id){ const p = D.partidos[id]; E = {id, f:p.f, paso:3, modo:'lista', sel:[], a:[...p.a], b:[...p.b], ga:p.ga||0, gb:p.gb||0, g:{...p.g}, mvp:p.mvp||null, j:p.j}; $('#dl').close(); pintaE(); }
-const reparte = () => { const s = [...E.sel]; for (let i=s.length-1;i>0;i--) { const j = Math.floor(Math.random()*(i+1)); [s[i],s[j]]=[s[j],s[i]]; } const n = s.length/2; E.a = s.slice(0,n); E.b = s.slice(n); };
-let cambio = null;
-function pintaE(sube0 = true){
-  const C = D.config, N = +C.por, d = $('#ed'), y = d.querySelector('.db')?.parentElement.scrollTop || 0;
-  const act = jugadores().filter(j=>!j.baja || E.a.includes(j.id) || E.b.includes(j.id)), ult = partidos().filter(p=>p.id!==E.id).at(-1);
-  let s = '';
-  if (E.paso===1) {
-    s = cab2('¿Quién juega?') + `<div class="db"><label class="f">Fecha<input class="t" type="date" id="ef" value="${h(E.f)}"></label>
-    <div class="seg" style="margin:0" role="group" aria-label="Cómo hacer los equipos">${[['azar','Al azar'],['repe','Repetir el último'],['lista','Elegir de la lista']].map(([i,t])=>`<button data-a="modo" data-id="${i}" aria-pressed="${E.modo===i}" ${i==='repe'&&!ult?'disabled style="opacity:.45"':''}>${t}</button>`).join('')}</div>`;
-    if (E.modo==='lista') s += `<p class="cta"><span>${h(C.a)} ${E.a.length} de ${N}</span><span>${h(C.b)} ${E.b.length} de ${N}</span></p><div class="lis">${act.map(j=>`<b>${h(j.n)}</b>${['a','b'].map(e=>`<button data-a="pon" data-id="${h(j.id)}" data-e="${e}" aria-pressed="${E[e].includes(j.id)}" aria-label="${h(j.n)} con ${h(C[e])}">${mini(e)}</button>`).join('')}`).join('')}</div>`;
-    else s += `<p class="cta">${E.sel.length} de ${N*2} elegidos</p><div class="cho">${act.map(j=>`<button data-a="marca" data-id="${h(j.id)}" aria-pressed="${E.sel.includes(j.id)}">${h(j.n)}</button>`).join('')}</div>`;
-    s += `<form data-f="altaE" class="fila" style="flex-wrap:nowrap"><input class="t" id="nuevoE" placeholder="¿Falta alguien? Escribe su nombre" aria-label="Añadir jugador" autocomplete="off"><button class="b s">Añadir</button></form></div>`;
-    const ok = E.modo==='lista' ? E.a.length===N && E.b.length===N : E.sel.length===N*2;
-    s += `<div class="df"><button class="b" data-a="aEquipos" ${ok?'':'disabled'}>${E.modo==='lista'?'Ver los equipos':'Repartir al azar'}</button></div>`;
-  } else if (E.paso===2) {
-    s = cab2('Equipos') + `<div class="db"><p class="sub">Para cambiar a dos de equipo, toca a uno y luego al otro.</p><div class="dos">${['a','b'].map(e=>`<div><h3>${mini(e)}${h(C[e])}</h3>${E[e].map(i=>`<button data-a="swap" data-id="${h(i)}" data-e="${e}" aria-pressed="${cambio===i}">${h(nom(i))}</button>`).join('')}</div>`).join('')}</div>
-    <div class="fila">${E.modo==='azar'&&E.sel.length?'<button class="b s" data-a="otraVez">Volver a repartir</button>':''}<button class="b s" data-a="paso1">Cambiar jugadores</button></div></div>
-    <div class="df"><button class="b s" data-a="soloEq">${E.j?'Guardar':'Guardar equipos'}</button><button class="b" data-a="aRes">Poner resultado</button></div>`;
+function edita(id){ const p = sinBorrados(D.partidos[id]); E = {...nuevoE(), id, f:p.f, paso:'res', a:p.a, b:p.b, ga:p.ga||0, gb:p.gb||0, g:p.g, mvp:p.mvp, j:p.j}; $('#dl').close(); pintaE(); }
+const reparte = () => { const s = [...E.sel]; for (let i=s.length-1;i>0;i--) { const j = Math.floor(Math.random()*(i+1)); [s[i],s[j]]=[s[j],s[i]]; } const n = Math.ceil(s.length/2); E.a = s.slice(0,n); E.b = s.slice(n); ajustaG(); };
+function pintaE(arriba = true){
+  const C = D.config, N = +C.por, d = $('#ed'), y = d.querySelector('.db')?.closest('dialog').scrollTop || 0, P = E.paso, ult = partidos().filter(p=>p.id!==E.id).at(-1);
+  const cabE = (t,n) => `<div class="dh">${P==='modo'||(E.id&&P==='res')?'':'<button class="atr" data-a="atras">‹ Atrás</button>'}<h2>${t}</h2><button class="x" data-a="cierra" aria-label="Cerrar">×</button></div><div class="db">${E.id?'':`<div class="pasos3" aria-hidden="true">${['Jugadores','Equipos','Resultado'].map((x,i)=>`<span class="${i<n?'ya':i===n?'aqui':''}">${x}</span>`).join('')}</div>`}`;
+  const fech = `<label class="f">Fecha del partido<input class="t" type="date" id="ef" value="${h(E.f)}"></label>`;
+  const falta = `<form data-f="altaE" class="fila" style="flex-wrap:nowrap"><input class="t" id="nuevoE" placeholder="¿Falta alguien? Escribe su nombre" aria-label="Añadir jugador" autocomplete="off"><button class="b s">Añadir</button></form>`;
+  const fuera = E.id ? '' : '<button class="enl r2" data-a="descarta">Descartar este partido</button>';
+  let s;
+  if (P==='modo') {
+    const op = (i,t,x,no) => `<button class="op" data-a="modo" data-id="${i}" ${no?'disabled':''}><b>${t}</b><span>${x}</span></button>`;
+    s = cabE('Nuevo partido',0) + fech + '<p style="font-weight:700;font-size:18px">¿Cómo hacemos los equipos?</p>' + op('azar','Al azar',`Marcas a los ${N*2} que juegan y la app los reparte.`) + op('repe','Repetir el último',ult?`Los mismos equipos de la jornada ${ult.num}. Luego puedes cambiar a alguien.`:'Podrás usarlo cuando haya un partido.',!ult) + op('lista','Elegir de la lista','Pones tú a cada uno en su equipo.') + '</div>';
+  } else if (P==='sel') {
+    const n = E.sel.length, f = N*2-n;
+    s = cabE('¿Quién juega?',0) + `<div class="cuen"><b class="num">${n} de ${N*2}</b><span class="sub">${f?`Toca los nombres. ${f===1?'Falta 1':'Faltan '+f}.`:'Ya están todos.'}</span></div><div class="prog"><i style="width:${100*n/(N*2)}%"></i></div>
+    <div class="cho">${activos().map(j=>`<button data-a="marca" data-id="${h(j.id)}" aria-pressed="${E.sel.includes(j.id)}">${h(j.n)}</button>`).join('')}</div>${n?'<button class="enl" data-a="nadie">Quitar a todos los marcados</button>':''}${falta}${f&&n>=4?`<button class="enl" data-a="aEquipos">Hoy somos menos: repartir a los ${n}</button>`:''}${fuera}</div>
+    <div class="df"><button class="b" data-a="aEquipos" ${f?'disabled':''}>${f?(f===1?'Falta 1 jugador':`Faltan ${f} jugadores`):'Repartir al azar'}</button></div>`;
+  } else if (P==='lista') {
+    const f = N*2-E.a.length-E.b.length;
+    s = cabE('Elegir equipos',0) + `<p class="sub">Elige un equipo y toca a sus jugadores. Si tocas a uno ya puesto, se quita.</p><div class="tt">${['a','b'].map(e=>`<button data-a="activa" data-e="${e}" aria-pressed="${E.act===e}">${mini(e)}<span>${h(C[e])}<br>${E[e].length} de ${N}</span></button>`).join('')}</div>
+    <div class="cho eqs">${activos().map(j=>{ const e = E.a.includes(j.id)?'a':E.b.includes(j.id)?'b':''; return `<button data-a="pon" data-id="${h(j.id)}" aria-pressed="${!!e}">${h(j.n)}${e?mini(e):''}</button>`}).join('')}</div>${falta}${fuera}</div>
+    <div class="df"><button class="b" data-a="aEquipos" ${E.a.length&&E.b.length?'':'disabled'}>${f?`Ver los equipos (${f===1?'falta 1':'faltan '+f})`:'Ver los equipos'}</button></div>`;
+  } else if (P==='eq') {
+    s = cabE('Equipos',1) + `<p class="sub">Toca a un jugador para cambiarlo o quitarlo.</p><div class="dos">${['a','b'].map(e=>`<div><h3>${mini(e)}${h(C[e])}</h3>${E[e].map(i=>`<button data-a="toca" data-id="${h(i)}" data-e="${e}">${h(nom(i))}</button>`).join('')}${E[e].length<N?`<button class="hueco" data-a="hueco" data-e="${e}">+ Añadir</button>`:''}</div>`).join('')}</div>
+    ${E.modo==='azar'?'<button class="b s" data-a="otraVez">Repartir otra vez</button>':''}${E.j?'':'<p class="sub">Si aún no habéis jugado, guarda los equipos y pon el resultado después.</p>'}${fuera}</div>
+    <div class="df">${E.j?'':`<button class="b s" data-a="soloEq" ${E.a.length&&E.b.length?'':'disabled'}>Guardar equipos</button>`}<button class="b" data-a="aRes" ${E.a.length&&E.b.length?'':'disabled'}>${E.id?'Volver al resultado':'Poner el resultado'}</button></div>`;
   } else {
-    s = cab2(E.id&&E.j?'Corregir partido':'Resultado') + `<div class="db">${E.id?`<label class="f">Fecha<input class="t" type="date" id="ef" value="${h(E.f)}"></label>`:''}<div class="mk">${['a','b'].map(e=>`<div><div class="eq">${h(C[e])}</div><div class="num" aria-live="polite">${E['g'+e]}</div><div class="pm"><button data-a="mk" data-e="${e}" data-n="-1" ${E['g'+e]<=sumaG(e)?'disabled style="opacity:.4"':''} aria-label="Quitar gol a ${h(C[e])}">−</button><button data-a="mk" data-e="${e}" data-n="1" aria-label="Sumar gol a ${h(C[e])}">+</button></div></div>`).join('')}</div>
-    <p class="sub">Al sumarle un gol a un jugador también sube el marcador. La estrella es para el mejor jugador.</p>${['a','b'].map(e=>{ const f = E['g'+e]-sumaG(e); return `<div><div class="go" style="border:0"><h3 class="fila" style="gap:8px">${mini(e)}${h(C[e])}</h3><span class="sub" style="margin-left:auto">${f?plur(f,'gol sin apuntar','goles sin apuntar'):''}</span></div>${E[e].map(i=>`<div class="go"><button class="mv" data-a="mvp" data-id="${h(i)}" aria-pressed="${E.mvp===i}" aria-label="${h(nom(i))}, mejor jugador"><svg viewBox="0 0 24 24"><path d="${ESTR}" stroke-linejoin="round"/></svg></button><b>${h(nom(i))}</b><button class="q" data-a="gol" data-e="${e}" data-id="${h(i)}" data-n="-1" ${E.g[i]?'':'disabled'} aria-label="Quitar gol a ${h(nom(i))}">−</button><span class="num">${E.g[i]||0}</span><button class="q" data-a="gol" data-e="${e}" data-id="${h(i)}" data-n="1" aria-label="Gol de ${h(nom(i))}">+</button></div>`).join('')}</div>`}).join('')}</div>
-    <div class="df"><button class="b s" data-a="paso2">Equipos</button><button class="b" data-a="fin">Guardar ${E.ga} – ${E.gb}</button></div>`;
+    const todos = [...E.a,...E.b];
+    s = cabE(E.id&&E.j?'Corregir partido':'Resultado',2) + `<div class="mk">${['a','b'].map(e=>`<div><div class="eq">${h(C[e])}</div><div class="num" aria-live="polite">${E['g'+e]}</div><div class="pm"><button data-a="mk" data-e="${e}" data-n="-1" ${E['g'+e]<=sumaG(e)?'disabled style="opacity:.4"':''} aria-label="Quitar gol a ${h(C[e])}">−</button><button data-a="mk" data-e="${e}" data-n="1" aria-label="Sumar gol a ${h(C[e])}">+</button></div></div>`).join('')}</div>
+    <div><h3 style="font-size:26px">¿Quién ha marcado?</h3><p class="sub">Opcional. Cada gol que pongas aquí suma en el marcador.</p>${['a','b'].map(e=>{ const f = E['g'+e]-sumaG(e); return `<div class="go" style="border:0"><b class="fila" style="gap:8px;font-size:17px">${mini(e)}${h(C[e])}</b><span class="sub">${f?plur(f,'gol sin apuntar','goles sin apuntar'):''}</span></div>${E[e].map(i=>`<div class="go"><b>${h(nom(i))}</b><button class="q" data-a="gol" data-e="${e}" data-id="${h(i)}" data-n="-1" ${E.g[i]?'':'disabled'} aria-label="Quitar gol a ${h(nom(i))}">−</button><span class="num">${E.g[i]||0}</span><button class="q" data-a="gol" data-e="${e}" data-id="${h(i)}" data-n="1" aria-label="Gol de ${h(nom(i))}">+</button></div>`).join('')}`}).join('')}</div>
+    <div><h3 style="font-size:26px;margin-bottom:8px">¿El mejor jugador?</h3><div class="cho" id="mv">${todos.map(i=>`<button data-a="mvp" data-id="${h(i)}" aria-pressed="${E.mvp===i}">${h(nom(i))}</button>`).join('')}</div><p class="sub" style="margin-top:6px">Opcional. Toca otra vez para quitarlo.</p></div>
+    ${E.id?`${fech}<button class="b s" data-a="aEq">Cambiar los equipos</button>`:fuera}</div>
+    <div class="df"><button class="b" data-a="fin">Guardar ${E.ga} – ${E.gb}</button></div>`;
   }
-  d.innerHTML = s; if (!d.open) d.showModal(); d.scrollTop = sube0 ? 0 : y; guardaBorr();
+  d.innerHTML = s; if (!d.open) d.showModal(); d.scrollTop = arriba ? 0 : y; guardaBorr();
 }
+/* Al tocar a alguien ya puesto en un equipo */
+function toca(id,e){ sale = {id,e}; const C = D.config, L = libres(), o = otro(e), ch = (l,a) => `<div class="cho">${l.map(i=>`<button data-a="${a}" data-id="${h(i)}">${h(nom(i))}</button>`).join('')}</div>`;
+  abre('#cf', cab2(h(nom(id))) + `<div class="db">${E[o].length?`<div><p style="font-weight:700;margin-bottom:8px">Cambiarlo con uno de ${h(C[o])}</p>${ch(E[o],'swap')}</div>`:''}${E[o].length<C.por?`<button class="b s" data-a="pasa">Pasarlo a ${h(C[o])}</button>`:''}${L.length?`<div><p style="font-weight:700;margin-bottom:8px">Que juegue otro en su lugar</p>${ch(L.map(j=>j.id),'susti')}</div>`:''}<button class="b r" data-a="fueraE">Quitar del partido</button></div>`); }
 function mete(jugado){
   const id = E.id || nid('p');
   const g = Object.fromEntries(Object.entries(E.g).filter(([i,n])=>n>0 && (E.a.includes(i)||E.b.includes(i))));
   D.partidos[id] = {f:E.f, a:E.a, b:E.b, ga:jugado?E.ga:0, gb:jugado?E.gb:0, g:jugado?g:{}, mvp:jugado&&(E.a.includes(E.mvp)||E.b.includes(E.mvp))?E.mvp:null, j:jugado, mod:Date.now()};
-  if (!E.id) mem.del(K+':borr'); E = null; $('#ed').close(); guarda(); scrollTo(0,0); dice(jugado?'Partido guardado':'Equipos guardados'); return id;
+  if (!E.id) mem.del(K+':borr2'); E = null; $('#ed').close(); pest = 'tabla'; guarda(); scrollTo(0,0); dice(jugado?'Partido guardado':'Equipos guardados'); return id;
 }
 function altas(txt){
   const ya = new Map(jugadores().map(j=>[llano(j.n),j])), ids = []; let rep = 0;
@@ -473,15 +521,13 @@ async function comparte(t){
   try { await navigator.clipboard.writeText(todo); dice('Copiado: pégalo en el grupo'); } catch { abre('#cf', cab2('Copia el texto') + `<div class="db"><textarea class="t" rows="12" readonly aria-label="Texto para compartir">${h(todo)}</textarea></div>`); $('#cf textarea').select(); }
 }
 
-/* ---------- Ajustes y llave ---------- */
-function ajustes(){ const C = D.config, n = (k,t,min,max) => `<label class="f">${t}<input class="t" type="number" inputmode="numeric" id="c_${k}" value="${+C[k]}" min="${min}" max="${max}" required></label>`, x = (k,t) => `<label class="f">${t}<input class="t" id="c_${k}" value="${h(C[k])}" maxlength="24" required></label>`;
-  abre('#dl', cab2('Ajustes') + `<form class="db" data-f="ajustes">${x('nombre','Nombre del grupo')}<div class="dos">${x('a','Equipo de naranja')}${x('b','Equipo de blanco')}</div><div class="cif" style="grid-template-columns:repeat(3,minmax(0,1fr));text-align:left">${n('pg','Ganar',0,99)}${n('pe','Empatar',0,99)}${n('pp','Perder',0,99)}</div>${n('por','Jugadores por equipo',1,11)}<p class="sub">Si cambias los puntos, se recalculan también las jornadas ya jugadas.</p><button class="b">Guardar ajustes</button></form>`); }
+/* ---------- Contraseña y llave ---------- */
 async function entrar(aviso){
-  abre('#dl', cab2('Apuntar desde este móvil') + '<div class="db"><p>Un momento…</p></div>');
-  let a; try { a = await leeAcceso(); } catch { if ($('#dl').open) abre('#dl', cab2('Apuntar desde este móvil') + '<div class="db"><p class="err">No hay conexión con GitHub.</p><button class="b" data-a="llave">Probar otra vez</button></div>'); return; }
+  abre('#dl', cab2('Entrar') + '<div class="db"><p>Un momento…</p></div>');
+  let a; try { a = await leeAcceso(); } catch { if ($('#dl').open) abre('#dl', cab2('Entrar') + '<div class="db"><p class="err">No hay conexión con GitHub.</p><button class="b" data-a="llave">Probar otra vez</button></div>'); return; }
   if (!$('#dl').open) return;
   if (!a) return pideLlave();
-  abre('#dl', cab2('Apuntar desde este móvil') + `<form class="db" data-f="entrar">${aviso?`<p class="err">${h(aviso)}</p>`:''}<p>Escribe la contraseña. En este móvil no te la volverá a pedir.</p><input type="text" name="username" value="${h(repo.r)}" autocomplete="username" hidden><label class="f">Contraseña<input class="t" id="cl" type="password" autocomplete="current-password" autocapitalize="none" required></label><label class="fila sub" style="min-height:44px"><input type="checkbox" data-ver="cl" style="width:22px;height:22px"> Ver la contraseña</label><p class="err" id="llE" hidden></p><button class="b" id="llB">Entrar</button><button type="button" class="b d" data-a="llaveNueva" style="font-weight:600">He olvidado la contraseña o quiero cambiarla</button></form>`);
+  abre('#dl', cab2('Entrar') + `<form class="db" data-f="entrar">${aviso?`<p class="err">${h(aviso)}</p>`:''}<p>Con la contraseña puedes apuntar resultados desde este móvil. Solo te la pide la primera vez.</p><input type="text" name="username" value="${h(repo.r)}" autocomplete="username" hidden><label class="f">Contraseña<input class="t" id="cl" type="password" autocomplete="current-password" autocapitalize="none" required></label><label class="fila sub" style="min-height:44px"><input type="checkbox" data-ver="cl" style="width:22px;height:22px"> Ver la contraseña</label><p class="err" id="llE" hidden></p><button class="b" id="llB">Entrar</button><button type="button" class="b d" data-a="llaveNueva" style="font-weight:600">He olvidado la contraseña o quiero cambiarla</button></form>`);
 }
 function pideLlave(aviso){
   const u = `https://github.com/settings/personal-access-tokens/new?name=${encodeURIComponent('App '+repo.r)}&description=${encodeURIComponent('Guardar los resultados de la app')}&expires_in=365&contents=write`;
@@ -490,27 +536,41 @@ function pideLlave(aviso){
 
 /* ---------- Botones ---------- */
 const A = {
-  pest(e){ pest = e.id; pinta(); }, rk(e){ rk = e.id; pinta(); }, ver(e){ ver(e.id); }, ficha(e){ ficha(e.id); }, nuevo, ajustes,
+  pest(e){ pest = e.id; sucio = false; document.activeElement?.blur?.(); pinta(); scrollTo(0,0); if (e.id==='jugadores' && !jugadores().length) $('#nuevoJ')?.focus(); }, rk(e){ rk = e.id; pinta(); }, ver(e){ ver(e.id); }, ficha(e){ ficha(e.id); }, nuevo,
   cierra(e,b){ b.closest('dialog').close(); }, si(){ $('#cf').close(); siSi?.(); siSi = null; },
   estado(){ if (fallo==='llave') entrar('Hay que volver a entrar en este móvil.'); else if (fallo==='permiso') pideLlave('Esa llave no tiene permiso para guardar en este repositorio.'); else refresca(); },
-  aviso(){ if (ejemplo) { ejemplo = false; D = nuevoD(); mem.del(K+':datos'); mem.del(K+':borr'); } else { cargaEjemplo(); } pest='tabla'; pinta(); },
+  aviso(){ if (ejemplo) { ejemplo = false; D = nuevoD(); mem.del(K+':datos'); mem.del(K+':borr2'); } else { cargaEjemplo(); } pest='tabla'; pinta(); },
   llave(){ entrar(); }, llaveNueva(){ pideLlave(); },
   quitarLlave(){ pregunta('¿Dejar de apuntar aquí?', 'Este móvil podrá mirar pero no guardar. Para volver a apuntar tendrás que escribir la contraseña.', 'Sí, salir', ()=>{ llave = null; mem.del(K+':llave'); mem.del(K+':pend'); pinta1(''); pinta(); }); },
   edita(e){ edita(e.id); },
-  borra(e){ pregunta('¿Borrar este partido?', 'Se quitan sus puntos y sus goles de la clasificación.', 'Sí, borrar', ()=>{ D.partidos[e.id] = {x:true, mod:Date.now()}; $('#dl').close(); guarda(); dice('Partido borrado'); }); },
+  borra(e){ pregunta('¿Borrar este partido?', 'Se quitan sus puntos y sus goles de la clasificación.', 'Sí, borrar', ()=>{ D.partidos[e.id] = {x:true, mod:Date.now()}; $('#dl').close(); guarda(); dice('Partido borrado'); }, true); },
   renombra(e){ abre('#dl', cab2('Cambiar nombre') + `<form class="db" data-f="renombra" data-id="${h(e.id)}"><label class="f">Nombre<input class="t" id="rn" value="${h(nom(e.id))}" maxlength="30" required></label><button class="b">Guardar</button></form>`); $('#rn').select(); },
-  quita(e){ const con = partidos().some(p=>p.a.includes(e.id)||p.b.includes(e.id)); const f = ()=>{ D.jugadores[e.id] = con ? {...D.jugadores[e.id], baja:true, mod:Date.now()} : {n:nom(e.id), x:true, mod:Date.now()}; guarda(); };
-    pregunta('¿Quitar a '+nom(e.id)+'?', con ? 'No saldrá al hacer equipos, pero conserva sus puntos en la clasificación.' : 'No ha jugado ningún partido, así que desaparece de la lista.', 'Sí, quitar', f); },
+  quita(e){ const n = partidos().filter(p=>p.a.includes(e.id)||p.b.includes(e.id)).length; $('#dl').close(); if (!n) return A.elimina(e);
+    abre('#cf', cab2('Quitar a '+h(nom(e.id))) + `<div class="db"><button class="op" data-a="baja" data-id="${h(e.id)}"><b>Ya no juega</b><span>No sale al hacer equipos, pero conserva sus puntos en la clasificación.</span></button><button class="op r2" data-a="elimina" data-id="${h(e.id)}"><b>Eliminar del todo</b><span>Desaparece de la lista, de la clasificación y de ${n===1?'su partido':'sus '+n+' partidos'}.</span></button></div>`); },
+  baja(e){ D.jugadores[e.id] = {...D.jugadores[e.id], baja:true, mod:Date.now()}; $('#cf').close(); guarda(); dice(nom(e.id)+' ya no sale al hacer equipos'); },
+  elimina(e){ const n = partidos().filter(p=>p.a.includes(e.id)||p.b.includes(e.id)).length, quien = nom(e.id); $('#dl').close();
+    pregunta('¿Eliminar a '+quien+'?', n ? `Se borra de la clasificación y de ${n===1?'su partido':'sus '+n+' partidos'}. Los resultados y los puntos de los demás no cambian. No se puede deshacer.` : 'No ha jugado ningún partido. Desaparece de la lista.', 'Sí, eliminar', ()=>{ D.jugadores[e.id] = {x:true, mod:Date.now()}; guarda(); dice(quien+' eliminado'); }, true); },
   alta(e){ const {baja,...r} = D.jugadores[e.id]; D.jugadores[e.id] = {...r, mod:Date.now()}; guarda(); },
-  modo(e){ if (e.id==='repe') { const u = partidos().filter(p=>p.id!==E.id).at(-1); if (!u) return; E.modo='repe'; E.a=[...u.a]; E.b=[...u.b]; E.sel=[...u.a,...u.b]; E.paso=2; cambio=null; return pintaE(); }
-    if (e.id==='azar' && E.modo!=='azar' && (E.a.length||E.b.length)) E.sel = [...E.a,...E.b]; E.modo = e.id; pintaE(false); },
-  marca(e){ const i = E.sel.indexOf(e.id); if (i>=0) E.sel.splice(i,1); else if (E.sel.length>=D.config.por*2) return dice('Ya hay '+D.config.por*2+' elegidos'); else E.sel.push(e.id); pintaE(false); },
-  pon(e){ const o = e.e==='a'?'b':'a', i = E[e.e].indexOf(e.id); if (i>=0) E[e.e].splice(i,1); else if (E[e.e].length>=D.config.por) return dice('Ese equipo ya está completo'); else { E[o] = E[o].filter(x=>x!==e.id); E[e.e].push(e.id); } pintaE(false); },
-  aEquipos(){ if (E.modo!=='lista') { reparte(); E.modo='azar'; } E.paso = 2; cambio = null; ajustaG(); pintaE(); },
-  otraVez(){ reparte(); cambio = null; ajustaG(); pintaE(false); },
-  paso1(){ E.sel = [...E.a,...E.b]; if (E.modo==='repe') E.modo='lista'; E.paso = 1; pintaE(); }, paso2(){ E.paso = 2; cambio = null; pintaE(); },
-  swap(e){ if (!cambio || cambio===e.id) cambio = cambio ? null : e.id; else { const o = E.a.includes(cambio)?'a':'b'; if (o===e.e) cambio = e.id; else { const i = E[o].indexOf(cambio), k = E[e.e].indexOf(e.id); E[o][i] = e.id; E[e.e][k] = cambio; cambio = null; ajustaG(); } } pintaE(false); },
-  aRes(){ E.paso = 3; pintaE(); },
+  modo(e){ if (e.id!==E.modo) { E.a=[]; E.b=[]; E.g={}; E.mvp=null; E.ga=E.gb=0; E.act='a'; } E.modo = e.id;
+    if (e.id==='repe') { const u = partidos().at(-1), va = i => !D.jugadores[i]?.baja; E.a = u.a.filter(va); E.b = u.b.filter(va); E.paso = 'eq'; pintaE(); if (E.a.length+E.b.length < u.a.length+u.b.length) dice('Falta alguien que ya no juega'); return; }
+    E.paso = e.id==='azar' ? 'sel' : 'lista'; pintaE(); },
+  atras(){ E.paso = E.paso==='res' ? 'eq' : E.paso==='eq' ? (E.id ? 'res' : E.modo==='azar' ? 'sel' : E.modo==='lista' ? 'lista' : 'modo') : 'modo'; if (E.paso==='sel') E.sel = [...E.a,...E.b]; pintaE(); },
+  marca(e){ const i = E.sel.indexOf(e.id); if (i>=0) E.sel.splice(i,1); else if (E.sel.length>=D.config.por*2) return dice('Ya están los '+D.config.por*2+'. Quita a alguien antes.'); else E.sel.push(e.id); pintaE(false); },
+  nadie(){ E.sel = []; pintaE(false); },
+  activa(e){ E.act = e.e; pintaE(false); },
+  pon(e){ const N = D.config.por, en = E.a.includes(e.id)?'a':E.b.includes(e.id)?'b':''; if (en) { E[en] = E[en].filter(x=>x!==e.id); E.act = en; } else { if (E[E.act].length>=N) return dice('Ese equipo ya está completo'); E[E.act].push(e.id); if (E[E.act].length>=N && E[otro(E.act)].length<N) E.act = otro(E.act); } pintaE(false); },
+  aEquipos(){ if (E.modo==='azar') reparte(); E.paso = 'eq'; ajustaG(); pintaE(); },
+  otraVez(){ E.sel = [...E.a,...E.b]; reparte(); pintaE(false); },
+  aEq(){ E.paso = 'eq'; pintaE(); }, aRes(){ E.paso = 'res'; pintaE(); },
+  toca(e){ toca(e.id,e.e); },
+  swap(e){ const o = otro(sale.e); E[sale.e][E[sale.e].indexOf(sale.id)] = e.id; E[o][E[o].indexOf(e.id)] = sale.id; A.trasE(); },
+  susti(e){ E[sale.e][E[sale.e].indexOf(sale.id)] = e.id; A.trasE(); },
+  pasa(){ E[sale.e] = E[sale.e].filter(x=>x!==sale.id); E[otro(sale.e)].push(sale.id); A.trasE(); },
+  fueraE(){ E[sale.e] = E[sale.e].filter(x=>x!==sale.id); A.trasE(); },
+  trasE(){ if (E.mvp && !E.a.includes(E.mvp) && !E.b.includes(E.mvp)) E.mvp = null; ajustaG(); $('#cf').close(); pintaE(false); },
+  hueco(e){ sale = {e:e.e}; const L = libres(); abre('#cf', cab2('Añadir a '+h(D.config[e.e])) + `<div class="db">${L.length?`<div class="cho">${L.map(j=>`<button data-a="mete" data-id="${h(j.id)}">${h(j.n)}</button>`).join('')}</div>`:'<p class="sub">No queda nadie libre en la lista.</p>'}<form data-f="altaH" class="fila" style="flex-wrap:nowrap"><input class="t" id="nuevoH" placeholder="Nombre nuevo" aria-label="Nombre nuevo" autocomplete="off"><button class="b s">Añadir</button></form></div>`); },
+  mete(e){ E[sale.e].push(e.id); A.trasE(); },
+  descarta(){ pregunta('¿Descartar este partido?', 'Se pierde lo que has puesto y no se guarda nada.', 'Sí, descartar', ()=>{ mem.del(K+':borr2'); E = null; $('#ed').close(); }, true); },
   soloEq(){ mete(!!E.j); }, fin(){ mete(true); },
   mk(e){ const k='g'+e.e; E[k] = Math.max(sumaG(e.e), E[k] + +e.n); pintaE(false); },
   gol(e){ const n = E.g[e.id]||0; if (n + +e.n < 0) return; E.g[e.id] = n + +e.n; E['g'+e.e] = Math.max(0, E['g'+e.e] + +e.n); pintaE(false); },
@@ -525,13 +585,14 @@ const espera = t => { $('#llB').disabled = true; $('#llB').textContent = t; $('#
 const malo = (t,b) => { $('#llE').hidden = false; $('#llE').textContent = t; $('#llB').disabled = false; $('#llB').textContent = b; };
 const F = {
   alta(){ const i = $('#nuevoJ'), {ids,rep} = altas(i.value); if (!ids.length) return; i.value=''; guarda(); if (rep) dice(rep===1?'Ese ya estaba en la lista':rep+' ya estaban en la lista'); $('#nuevoJ')?.focus(); },
-  altaE(){ const {ids} = altas($('#nuevoE').value); if (!ids.length) return; if (E.modo!=='lista') for (const i of ids) if (!E.sel.includes(i) && E.sel.length<D.config.por*2) E.sel.push(i); guarda(); pintaE(false); },
+  altaE(){ const {ids} = altas($('#nuevoE').value); if (!ids.length) return; for (const i of ids) { if (E.modo==='azar') { if (!E.sel.includes(i) && E.sel.length<D.config.por*2) E.sel.push(i); } else if (!E.a.includes(i) && !E.b.includes(i) && E[E.act].length<D.config.por) E[E.act].push(i); } guarda(); pintaE(false); },
+  altaH(){ const {ids} = altas($('#nuevoH').value); for (const i of ids) if (!E.a.includes(i) && !E.b.includes(i) && E[sale.e].length<D.config.por) E[sale.e].push(i); if (ids.length) { guarda(); A.trasE(); } },
   renombra(f){ const n = $('#rn').value.trim(), id = f.dataset.id; if (!n) return; if (jugadores().some(j=>j.id!==id && llano(j.n)===llano(n))) return dice('Ya hay otro jugador con ese nombre'); D.jugadores[id] = {...D.jugadores[id], n, mod:Date.now()}; $('#dl').close(); guarda(); },
-  ajustes(){ const c = {...D.config, mod:Date.now()}; for (const k of ['nombre','a','b']) c[k] = $('#c_'+k).value.trim() || CONF[k]; for (const k of ['pg','pe','pp','por']) c[k] = Math.max(k==='por'?1:0, Math.round(+$('#c_'+k).value) || 0); D.config = c; $('#dl').close(); guarda(); dice('Ajustes guardados'); },
+  ajustes(){ const c = {...D.config, mod:Date.now()}; for (const k of ['nombre','a','b']) c[k] = $('#c_'+k).value.trim() || CONF[k]; for (const k of ['pg','pe','pp','por']) c[k] = Math.max(k==='por'?1:0, Math.round(+$('#c_'+k).value) || 0); D.config = c; sucio = false; document.activeElement?.blur?.(); guarda(); dice('Ajustes guardados'); },
   async llave(){ const v = $('#ll').value.trim(), pw = $('#np').value; if (!v) return;
     if (clave(pw).length < 12) return malo('La contraseña tiene que tener 12 letras o más.', 'Guardar');
     espera('Guardando…'); const antes = llave; llave = v;
-    try { await sube(true); await guardaAcceso(await cifra(v, pw)); mem.set(K+':llave', v); pinta(); abre('#dl', cab2('Listo') + `<div class="db"><p>Ya puedes apuntar en este móvil. En los demás, abre la página, pulsa «Soy quien apunta los resultados» y escribe:</p><p style="font-weight:800;font-size:20px;overflow-wrap:anywhere;user-select:all">${h(clave(pw))}</p><button class="b" data-a="cierra">Ya la he apuntado</button></div>`); }
+    try { await sube(true); await guardaAcceso(await cifra(v, pw)); mem.set(K+':llave', v); pinta(); abre('#dl', cab2('Listo') + `<div class="db"><p>Ya puedes apuntar en este móvil. En los demás, abre la página, pulsa «Entrar» y escribe:</p><p style="font-weight:800;font-size:20px;overflow-wrap:anywhere;user-select:all">${h(clave(pw))}</p><button class="b" data-a="cierra">Ya la he apuntado</button></div>`); }
     catch(e) { llave = antes; if (!antes) { fallo=''; pinta1(''); } malo(e.st===401 ? 'GitHub no reconoce esa llave. Cópiala entera, empieza por github_pat_.' : e.st===403||e.st===404 ? 'Esa llave no puede guardar aquí. Revisa los pasos 2 y 3.' : 'No hay conexión con GitHub. Prueba otra vez.', 'Guardar'); } },
   async entrar(){ const pw = $('#cl').value; if (!pw) return; espera('Entrando…'); let v;
     try { const a = await leeAcceso(); try { v = await descifra(a, pw); } catch { return malo('Esa no es la contraseña.', 'Entrar'); } } catch { return malo('No hay conexión con GitHub. Prueba otra vez.', 'Entrar'); }
@@ -544,6 +605,7 @@ document.addEventListener('submit', ev => { ev.preventDefault(); F[ev.target.dat
 document.addEventListener('change', ev => { const vr = ev.target.dataset?.ver; if (vr) $('#'+vr).type = ev.target.checked ? 'text' : 'password'; if (ev.target.id==='ef' && ev.target.value && E) { E.f = ev.target.value; guardaBorr(); } });
 document.addEventListener('focusout', () => { if (aplazado) setTimeout(()=>{ if (aplazado) pinta(); }, 200); });
 $('#ed').addEventListener('close', () => { E = null; pinta(); });
+document.addEventListener('input', ev => { if (ev.target.closest('[data-f=ajustes]')) sucio = true; });
 addEventListener('online', refresca);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible') refresca(); else if (pendiente()) { clearTimeout(reloj); sube(); } });
 setInterval(() => { if (document.visibilityState==='visible' && !E) refresca(); }, 180000);

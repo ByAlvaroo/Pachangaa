@@ -4,13 +4,15 @@ LA PACHANGA - cómo ponerla en marcha
 2. Sube todos los archivos de esta carpeta, sueltos, sin meterlos en otra carpeta.
 3. En el repositorio: Settings > Pages > Branch: main > Save.
    Al minuto estará en https://byalvaroo.github.io/Pachanga/
-4. Abre esa dirección en tu móvil, baja del todo y pulsa
-   "Soy quien apunta los resultados". Ahí salen los pasos para crear la llave
+4. Abre esa dirección en tu móvil y pulsa "Entrar" (abajo a la derecha).
+   Ahí salen los pasos para crear la llave
    de GitHub y la contraseña. Se hace una vez y la llave dura un año.
 5. En cualquier otro móvil: la misma dirección, el mismo botón y la contraseña.
 6. Pasa la dirección al grupo. Sin la contraseña solo se puede mirar.
 
 La llave de GitHub no la escribas en ningún archivo ni la mandes por mensaje.
+
+Si ya la tenías subida, cambia solo index.html por el nuevo.
 
 Para tenerla como app: menú del navegador > Añadir a pantalla de inicio.
 
