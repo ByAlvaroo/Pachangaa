@@ -12,7 +12,7 @@ LA PACHANGA - cómo ponerla en marcha
 
 La llave de GitHub no la escribas en ningún archivo ni la mandes por mensaje.
 
-Si ya la tenías subida, cambia solo index.html por el nuevo.
+Si ya la tenías subida, cambia index.html y los tres iconos por los nuevos.
 
 Para tenerla como app: menú del navegador > Añadir a pantalla de inicio.
 
